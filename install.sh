@@ -16,7 +16,7 @@ for (const [p,v] of [[8443,9711],[10000,9714]]) {
  if(s.TCP?.[p]&&!Object.entries(s.Web||{}).some(([k,w])=>k.endsWith(":"+p)&&w.Handlers?.["/"]?.Proxy==="http://127.0.0.1:"+v))throw Error("Occupied Tailscale port "+p)
  if(Object.entries(s.AllowFunnel||{}).some(([k,b])=>b&&k.endsWith(":"+p)))throw Error("Funnel enabled")
 }'
-if [[ "$PWD" != "$target" ]];then cp package*.json *.mjs index.html style.css app.js README.md "$target/";fi
+if [[ "$PWD" != "$target" ]];then cp package*.json *.mjs index.html style.css app.js icon.svg manifest.webmanifest README.md "$target/";fi
 cd "$target"
 npm ci --no-fund --no-audit
 node setup.mjs

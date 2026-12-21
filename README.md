@@ -23,7 +23,7 @@ Choose a trusted project directory on the host. Shell and edit actions request a
 
 [Project memory](https://docs.openchamber.dev/notes-todos-plans/#memory) is enabled for new installs. Ask the agent to remember specific decisions. Check saved entries in OpenChamber. Recall depends on model tool use. Keep essential instructions in a short AGENTS.md. Files, credentials and memory stay outside the source tree. Avoid storing secrets in prompts and project memory.
 
-Add trusted GGUF files to MODEL_ROOT to populate Switch model. Choose a text model that supports tool calls. New profiles initially use 16K context and inherit global router settings. Editing or switching restarts the router and workspace and interrupts active work. A failed load attempts to restore the prior INI. The last copy is backup.ini in the installation directory. The workspace adapter applies sampling overrides and disables thinking for interactive use. Sampling may be overridden by other clients connecting directly to the router.
+Add trusted GGUF files to MODEL_ROOT to populate Switch model. Choose a text model that supports tool calls. New profiles initially use 16K context and inherit global router settings. Editing or switching restarts the router and workspace and interrupts active work. A failed load attempts to restore the prior INI. The last copy is backup.ini in the installation directory. The workspace adapter applies sampling overrides and defaults to thinking off. Runtime settings can enable thinking per model when supported by its chat template. Sampling may be overridden by other clients connecting directly to the router.
 
 ## Measurements
 
@@ -31,7 +31,7 @@ The dashboard samples about every two seconds and retains five minutes in memory
 
 ## Build and remove
 
-Run node --test test.mjs and bash build.sh. Release files appear in dist/. The installer is a user-space Bash archive. Dependencies are resolved by npm ci from the lockfile. To disable access and stop the console, first confirm the routes still point to Meridian.
+Run `npm ci`, `node --test test.mjs integration.mjs` and `bash build.sh`. Release files appear in dist/. The installer is a user-space Bash archive. Dependencies are resolved by npm ci from the lockfile. To disable access and stop the console, first confirm the routes still point to Meridian.
 
 ```sh
 tailscale serve --https=8443 off

@@ -29,6 +29,11 @@ const request = async (url, body) => {
   return r.json();
 };
 const list = () => parse(read(cfg.preset));
+const preferences = fs.existsSync("preferences.json")
+  ? JSON.parse(read("preferences.json"))
+  : {};
+const thinking = () => preferences[id]?.thinking === true;
+
 let id = fs.existsSync("selected") ? read("selected") : list()[0].id;
 if (!list().some((m) => m.id === id)) id = list()[0].id;
 function sync() {
@@ -154,6 +159,10 @@ async function sample() {
       }
     } else offload = null;
   }
+  if (state.tail !== undefined && state.tail !== tail)
+    log(tail ? "Tailscale connected" : "Tailscale disconnected");
+  if (state.code !== undefined && state.code !== !!code?.isOpenCodeReady)
+    log(code?.isOpenCodeReady ? "Workspace ready" : "Workspace unavailable");
   if (modelStatus !== status) {
     log(id + " · " + status);
     modelStatus = status;
@@ -271,7 +280,7 @@ async function restart() {
   }
   throw Error("Router unavailable");
 }
-async function change({ action, model, values }) {
+async function change({ action, model, values, enableThinking }) {
   if (action === "start") {
     await system("reset-failed", cfg.unit).catch(() => {});
     await system("start", cfg.unit);
@@ -311,6 +320,10 @@ async function change({ action, model, values }) {
     await load();
     sync();
     await system("restart", "meridian-code");
+    if (action === "apply" && typeof enableThinking === "boolean") {
+      preferences[id] = { thinking: enableThinking };
+      write("preferences.json", JSON.stringify(preferences));
+    }
   } catch (e) {
     id = old;
     write(cfg.preset, original);
@@ -368,6 +381,7 @@ bind(9711, async (req, res) => {
         history,
         logs,
         values: m.values,
+        thinking: thinking(),
         file: path.basename(m.file),
         models: [
           ...profiles.map((x) => x.id),
@@ -401,15 +415,22 @@ bind(9711, async (req, res) => {
     const asset = {
       "/": "index.html",
       "/app.js": "app.js",
+      "/manifest.webmanifest": "manifest.webmanifest",
+      "/icon.svg": "icon.svg",
       "/style.css": "style.css",
     }[req.url];
     if (typeof asset !== "string") return res.writeHead(404).end();
     res.writeHead(200, {
-      "Content-Type": asset.endsWith("js")
-        ? "text/javascript"
-        : asset.endsWith("css")
-          ? "text/css"
-          : "text/html",
+      "Content-Type":
+        asset === "icon.svg"
+          ? "image/svg+xml"
+          : asset === "manifest.webmanifest"
+            ? "application/manifest+json"
+            : asset.endsWith("js")
+              ? "text/javascript"
+              : asset.endsWith("css")
+                ? "text/css"
+                : "text/html",
       "Content-Security-Policy":
         "default-src 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'",
       "Cache-Control": "no-cache",
@@ -450,7 +471,7 @@ bind(9713, async (req, res) => {
         !["ctx-size", "n-gpu-layers", "batch-size", "ubatch-size"].includes(k)
       )
         data[k === "temp" ? "temperature" : k.replaceAll("-", "_")] = +x;
-    data.chat_template_kwargs = { enable_thinking: false };
+    data.chat_template_kwargs = { enable_thinking: thinking() };
     log("Workspace request · " + (data.tools?.length || 0) + " tools");
     const s = await fetch(base + req.url, {
       method: "POST",

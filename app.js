@@ -195,6 +195,7 @@ function render() {
       "GPU layers": s.offload || "—",
       "Service RAM": fmt(r.charged) + " / " + fmt(s.limit) + " GiB",
       Temperature: s.values.temp,
+      Thinking: s.thinking ? "On" : "Off",
     }).map(([k, v]) => {
       const d = el("div");
       d.append(el("span", k), v);
@@ -332,6 +333,15 @@ function show(cmd) {
       label.append(input);
       $("content").append(label);
     });
+  if (cmd === "apply") {
+    const label = el("label", "Workspace thinking");
+    const select = el("select");
+    select.name = "thinking";
+    select.add(new Option("Off", "off", false, !state.thinking));
+    select.add(new Option("On", "on", false, state.thinking));
+    label.append(select);
+    $("content").append(label);
+  }
   if (cmd === "switch") {
     const sel = el("select");
     sel.name = "model";
@@ -353,6 +363,8 @@ $("power").onclick = () => show(state.status === "loaded" ? "stop" : "start");
 form.onsubmit = async (e) => {
   e.preventDefault();
   const values = Object.fromEntries(new FormData(form));
+  const enableThinking = values.thinking === "on";
+  delete values.thinking;
   modal.close();
   sending = true;
   render();
@@ -365,6 +377,7 @@ form.onsubmit = async (e) => {
         action,
         model: values.model || form.dataset.profile,
         values,
+        enableThinking,
       }),
     });
     const data = await resp.json();

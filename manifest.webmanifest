@@ -1,0 +1,9 @@
+{
+  "name": "Meridian Local",
+  "short_name": "Meridian",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0c1116",
+  "background_color": "#0c1116",
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
