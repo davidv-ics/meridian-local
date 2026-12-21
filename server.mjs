@@ -5,7 +5,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import proxy from "http-proxy";
-import { parse, update, agent, write, fields } from "./model.mjs";
+import { parse, update, agent, write, fields, guideMemory } from "./model.mjs";
 process.chdir(import.meta.dirname);
 const read = (p) => fs.readFileSync(p, "utf8"),
   cfg = JSON.parse(read("local.json"));
@@ -472,6 +472,7 @@ bind(9713, async (req, res) => {
       )
         data[k === "temp" ? "temperature" : k.replaceAll("-", "_")] = +x;
     data.chat_template_kwargs = { enable_thinking: thinking() };
+    guideMemory(data);
     log("Workspace request · " + (data.tools?.length || 0) + " tools");
     const s = await fetch(base + req.url, {
       method: "POST",

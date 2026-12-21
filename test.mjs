@@ -40,3 +40,18 @@ test("routes only the chosen profile through loopback", () => {
     /^http:\/\/127\.0\.0\.1:/,
   );
 });
+import { guideMemory } from "./model.mjs";
+test("only add memory syntax to agent requests and preserve user text", () => {
+  const d = {
+    messages: [
+      { role: "system", content: "Project rules" },
+      { role: "user", content: "Hello" },
+    ],
+  };
+  guideMemory(d);
+  assert.equal(d.messages[0].content, "Project rules");
+  d.tools = [{ function: { name: "execute" } }];
+  guideMemory(d);
+  assert.match(d.messages[0].content, /^Project rules\n.*memory.read/);
+  assert.equal(d.messages[1].content, "Hello");
+});

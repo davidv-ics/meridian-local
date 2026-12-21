@@ -10,7 +10,7 @@ Download the .run file and SHA256SUMS from Releases. Run both commands in the do
 
 ```sh
 sha256sum -c SHA256SUMS
-bash meridian-local-0.1.0-linux.run
+bash meridian-local-0.1.1-linux.run
 ```
 
 For another host, export these variables before first install. MODEL_UNIT defaults to qwen27b-vulkan.service, MODEL_PORT to 9931, MODEL_PRESET to ~/.config/llama.cpp/qwen-models.ini and MODEL_ROOT to the LM Studio Flatpak model tree. The unit must read the writable preset via --models-preset, use --models-max 1, listen on loopback and expose /models, /models/load and /slots without an API key. Use a simple version 1 INI with an absolute model path in each named section. Use model IDs containing letters, digits, periods, underscores and dashes. Keep a backup. The first section is selected on first install.
@@ -21,7 +21,7 @@ The installer creates meridian and meridian-code user units, enables them at log
 
 Choose a trusted project directory on the host. Shell and edit actions request approval by default. Review project instructions and permissions before granting access. The workspace runs as the installing Linux user with real file and shell access. It is not a sandbox. Only operate on a trusted single-user host. Local processes are trusted. The two remote routes require Tailscale Serve identity headers matching the node owner. Do not expose the loopback listeners through other proxies or enable Funnel.
 
-[Project memory](https://docs.openchamber.dev/notes-todos-plans/#memory) is enabled for new installs. Ask the agent to remember specific decisions. Check saved entries in OpenChamber. Recall depends on model tool use. Keep essential instructions in a short AGENTS.md. Files, credentials and memory stay outside the source tree. Avoid storing secrets in prompts and project memory.
+[Project memory](https://docs.openchamber.dev/notes-todos-plans/#memory) is enabled for new installs. Ask the agent to remember specific decisions. Check saved entries in OpenChamber. The adapter supplies a compact memory command example to requests with the execute tool. Recall depends on model tool use. Keep essential instructions in a short AGENTS.md. Files, credentials and memory stay outside the source tree. Avoid storing secrets in prompts and project memory.
 
 Add trusted GGUF files to MODEL_ROOT to populate Switch model. Choose a text model that supports tool calls. New profiles initially use 16K context and inherit global router settings. Editing or switching restarts the router and workspace and interrupts active work. A failed load attempts to restore the prior INI. The last copy is backup.ini in the installation directory. The workspace adapter applies sampling overrides and defaults to thinking off. Runtime settings can enable thinking per model when supported by its chat template. Sampling may be overridden by other clients connecting directly to the router.
 
