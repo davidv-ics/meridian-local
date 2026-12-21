@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@openchamber/web": "2.11.1",
+    "http-proxy": "1.18.1"
+  },
+  "name": "meridian-local",
+  "version": "0.1.0"
+}

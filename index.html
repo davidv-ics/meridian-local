@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c1116" />
+    <title>Meridian • Model console</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b
+          ><svg
+            viewBox="0 0 40 40"
+            width="34"
+            height="34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          >
+            <circle cx="20" cy="20" r="17" />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="8"
+              ry="17"
+              transform="rotate(35 20 20)"
+            />
+            <path d="M3 20h34" /></svg
+          >Meridian</b
+        ><span id="live">Connecting</span
+        ><a id="open" target="_blank" rel="noopener">Open workspace ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Model console</h1>
+        <time id="stamp"></time>
+      </div>
+      <section id="hero">
+        <svg
+          id="art"
+          viewBox="0 0 800 220"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div class="line">
+          <small>INFERENCE ENGINE</small><span id="status">Checking</span>
+        </div>
+        <h2 id="model">Connecting…</h2>
+        <div id="file"></div>
+        <div class="actions">
+          <button id="edit">Runtime settings</button
+          ><button id="switch">Switch model</button
+          ><button id="power">Stop</button>
+        </div>
+        <div id="phase" hidden>
+          <progress id="progress" max="100"></progress> <span id="speed"></span>
+        </div>
+        <footer id="facts"></footer>
+      </section>
+      <div id="notice" role="status"></div>
+      <div class="heading">
+        <h3>System activity</h3>
+        <div class="period">
+          <button data-sec="60" class="on">1 min</button
+          ><button data-sec="300">5 min</button>
+        </div>
+      </div>
+      <div id="charts"></div>
+      <div class="bottom">
+        <section>
+          <h3>Connections</h3>
+          <div id="connections"></div>
+        </section>
+        <section>
+          <div class="line">
+            <h3>Activity log</h3>
+            <button id="expand">View all</button>
+          </div>
+          <div id="log"></div>
+        </section>
+      </div>
+      <p>Meridian 0.1 · Local inference</p>
+    </main>
+    <dialog>
+      <form>
+        <div class="line">
+          <h3 id="title"></h3>
+          <button type="button" id="close" aria-label="Close">✕</button>
+        </div>
+        <div id="content"></div>
+        <p id="warning"></p>
+        <button id="submit">Apply & reload</button>
+      </form>
+    </dialog>
+  </body>
+</html>

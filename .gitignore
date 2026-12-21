@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.env
+local.json
+activity.json
+workspace/
+chamber/
+code/
+selected
+*.ini
+*.new
